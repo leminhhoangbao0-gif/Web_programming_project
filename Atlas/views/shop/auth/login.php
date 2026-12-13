@@ -8,7 +8,7 @@ use Atlas\Core\Csrf;
     <?php require __DIR__ . '/../../partials/form_errors.php'; ?>
 
     <form action="<?= e(url('/login')) ?>" method="POST">
-        <?= Csrf::field() ?>
+        <?= \Atlas\Core\Csrf::field() ?>
         <input type="hidden" name="redirect" value="<?= e($redirect ?? '/') ?>">
 
         <div class="shop-form-group">

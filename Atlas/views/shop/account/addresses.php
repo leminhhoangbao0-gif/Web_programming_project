@@ -21,7 +21,7 @@ use Atlas\Core\Csrf;
                 : url('/account/addresses');
             ?>
             <form action="<?= e($formAction) ?>" method="POST">
-                <?= Csrf::field() ?>
+                <?= \Atlas\Core\Csrf::field() ?>
 
                 <div class="shop-address-grid">
                     <div class="shop-form-group">
@@ -95,13 +95,13 @@ use Atlas\Core\Csrf;
 
                                 <?php if (!$addr->isDefault): ?>
                                     <form action="<?= e(url('/account/addresses/' . $addr->id . '/default')) ?>" method="POST">
-                                        <?= Csrf::field() ?>
+                                        <?= \Atlas\Core\Csrf::field() ?>
                                         <button type="submit" class="shop-btn shop-btn--outline">Đặt mặc định</button>
                                     </form>
                                 <?php endif; ?>
 
                                 <form action="<?= e(url('/account/addresses/' . $addr->id . '/delete')) ?>" method="POST" onsubmit="return confirm('Xóa địa chỉ này?');">
-                                    <?= Csrf::field() ?>
+                                    <?= \Atlas\Core\Csrf::field() ?>
                                     <button type="submit" class="shop-btn shop-btn--danger">Xóa</button>
                                 </form>
                             </div>

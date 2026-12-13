@@ -15,7 +15,7 @@ use Atlas\Core\Csrf;
         <?php require __DIR__ . '/../../partials/form_errors.php'; ?>
 
         <form action="<?= e(url('/account/password')) ?>" method="POST">
-            <?= Csrf::field() ?>
+            <?= \Atlas\Core\Csrf::field() ?>
 
             <div class="shop-form-group">
                 <label class="shop-label" for="current_password">Mật khẩu hiện tại *</label>

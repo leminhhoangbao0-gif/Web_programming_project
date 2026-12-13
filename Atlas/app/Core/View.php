@@ -5,10 +5,10 @@ namespace Atlas\Core;
 
 final class View
 {
-    public static function render(string $template, array $data = []): void
+    public static function render(string $template, array $data = [], string $layout = 'shop'): void
     {
         $viewFile = __DIR__ . '/../../views/' . $template . '.php';
-        $layoutFile = __DIR__ . '/../../views/layouts/shop.php';
+        $layoutFile = __DIR__ . '/../../views/layouts/' . ($layout === 'admin' ? 'admin' : 'shop') . '.php';
 
         if (!is_file($viewFile)) {
             http_response_code(500);

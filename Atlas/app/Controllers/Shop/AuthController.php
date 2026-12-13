@@ -14,16 +14,16 @@ use DomainException;
 
 final class AuthController
 {
-    private AuthService $auth;
+    private ?AuthService $auth = null;
 
-    public function __construct()
+    private function auth(): AuthService
     {
-        $this->auth = new AuthService();
+        return $this->auth ??= new AuthService();
     }
 
     public function showRegister(Request $req): void
     {
-        if ($this->auth->check('customer')) {
+        if (Session::get('user_id') && $this->auth()->check('customer')) {
             Response::redirect('/');
         }
 
@@ -53,7 +53,7 @@ final class AuthController
         }
 
         try {
-            $this->auth->register(
+            $this->auth()->register(
                 (string) $req->input('full_name'),
                 (string) $req->input('email'),
                 $req->input('phone') !== '' ? (string) $req->input('phone') : null,
@@ -76,7 +76,7 @@ final class AuthController
 
     public function showLogin(Request $req): void
     {
-        if ($this->auth->check('customer')) {
+        if (Session::get('user_id') && $this->auth()->check('customer')) {
             Response::redirect('/');
         }
 
@@ -105,7 +105,7 @@ final class AuthController
             Response::redirect('/login' . ($redirect !== '/' ? '?redirect=' . urlencode($redirect) : ''));
         }
 
-        $user = $this->auth->attemptLogin(
+        $user = $this->auth()->attemptLogin(
             (string) $req->input('email'),
             (string) $req->input('password'),
             'customer'
@@ -124,7 +124,7 @@ final class AuthController
     public function logout(Request $req): void
     {
         Csrf::verify($req);
-        $this->auth->logout();
+        $this->auth()->logout();
         Response::redirect('/');
     }
 

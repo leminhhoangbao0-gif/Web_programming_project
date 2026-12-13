@@ -1,8 +1,6 @@
 <?php
 declare(strict_types=1);
 
-session_start();
-
 spl_autoload_register(static function (string $class): void {
     $prefix = 'Atlas\\';
     $baseDir = __DIR__ . '/../app/';
@@ -28,6 +26,16 @@ if (!function_exists('url')) {
         return $path;
     }
 }
+if (!function_exists('csrf_field')) {
+    function csrf_field(): string { return \Atlas\Core\Csrf::field(); }
+}
+if (!function_exists('money')) {
+    function money(mixed $value): string { return number_format((int)$value, 0, ',', '.') . '₫'; }
+}
+if (!function_exists('error_message')) {
+    function error_message(string $code): string { return match($code) { 'ORDER_NOT_FOUND'=>'Không tìm thấy đơn hàng.','INVALID_TRANSITION'=>'Trạng thái đơn hàng không hợp lệ.','INSUFFICIENT_STOCK'=>'Không đủ hàng trong kho.','PRODUCT_NOT_FOUND'=>'Không tìm thấy sản phẩm.','NEGATIVE_STOCK'=>'Số lượng tồn kho không thể âm.', default=>'Đã xảy ra lỗi. Vui lòng thử lại.' }; }
+}
+
 if (!function_exists('old')) {
     function old(string $key, mixed $default = ''): mixed
     {
