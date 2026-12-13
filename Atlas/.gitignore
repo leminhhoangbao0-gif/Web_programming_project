@@ -1,0 +1,6 @@
+config/config.local.php
+config/config.local1.php
+/public/uploads/*
+!/public/uploads/.gitkeep
+*.log
+.DS_Store
