@@ -46,5 +46,7 @@ $router->post('/admin/logout',[AdminAuthController::class,'logout']);
 $router->get('/admin',[AdminAuthController::class,'dashboard'],[AdminMiddleware::class]);
 $router->get('/admin/dashboard',[AdminAuthController::class,'dashboard'],[AdminMiddleware::class]);
 require __DIR__.'/shop_auth.php';
+require __DIR__.'/admin_products.php';
+require __DIR__.'/admin_categories.php';
 require __DIR__.'/admin_orders.php';
 return $router;
