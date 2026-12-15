@@ -7,12 +7,19 @@ use Atlas\Services\AuthService;
 
 $currentUser = null;
 $isLoggedIn = false;
+$isAdmin = false;
+
 if (Session::get('user_id')) {
     try {
         $auth = new AuthService();
         $currentUser = $auth->currentUser();
         $isLoggedIn = $auth->check('customer');
-    } catch (\Throwable $e) { $currentUser = null; }
+        $isAdmin = $auth->check('admin');
+    } catch (\Throwable $e) {
+        $currentUser = null;
+        $isLoggedIn = false;
+        $isAdmin = false;
+    }
 }
 $pageTitle = isset($title) && is_string($title) && $title !== '' ? $title . ' - Atlas' : 'Atlas — Modern Store';
 $categories = [];
@@ -52,6 +59,9 @@ $searchQuery = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
     </nav>
     <div class="header-actions">
       <button class="icon-btn" id="searchToggle" aria-label="Tìm kiếm">⌕</button>
+      <?php if ($isAdmin): ?>
+    <a class="dark-btn" href="<?= e(url('/admin/dashboard')) ?>">Quản trị</a>
+      <?php endif; ?>
       <?php if ($isLoggedIn && $currentUser): ?>
         <div class="atlas-account-menu">
           <a class="icon-btn" href="<?= e(url('/account/profile')) ?>" aria-label="Tài khoản">♙</a>
@@ -63,9 +73,9 @@ $searchQuery = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
             <form action="<?= e(url('/logout')) ?>" method="post"><?= \Atlas\Core\Csrf::field() ?><button type="submit">Đăng xuất</button></form>
           </div>
         </div>
-      <?php else: ?>
-        <a class="icon-btn" href="<?= e(url('/login')) ?>" aria-label="Đăng nhập">♙</a>
-      <?php endif; ?>
+        <?php elseif (!$isAdmin): ?>
+      <a class="icon-btn" href="<?= e(url('/login')) ?>" aria-label="Đăng nhập">♙</a>
+        <?php endif; ?>
       <a class="icon-btn bag-button" href="<?= e(url('/cart')) ?>" aria-label="Giỏ hàng">♧<span class="cart-count"><?= (int)$cartCount ?></span></a>
     </div>
   </header>
